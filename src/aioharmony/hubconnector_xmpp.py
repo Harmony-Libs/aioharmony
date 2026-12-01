@@ -454,7 +454,7 @@ class HubConnector(slixmpp.ClientXMPP):
         # Register our callback.
         self.register_handler(
             Callback(
-                "Listener",
+                "ListenerIq",
                 MatchXPath(f"{{{self.default_ns}}}iq/{{{DEFAULT_NS}}}oa"),
                 message_received,
             )
@@ -462,7 +462,7 @@ class HubConnector(slixmpp.ClientXMPP):
 
         self.register_handler(
             Callback(
-                "Listener",
+                "ListenerEvent",
                 MatchXPath(f"{{{self.default_ns}}}message/{{{DEFAULT_NS}}}event"),
                 message_received,
             )
